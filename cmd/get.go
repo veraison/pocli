@@ -29,7 +29,6 @@ var (
 		RunE: doGetCommand,
 	}
 
-	getVersion        int32
 	getOutputFilePath string
 	getRulesFilePath  string
 )
@@ -58,7 +57,8 @@ func doGetCommand(cmd *cobra.Command, args []string) error {
 
 	if len(args) == 2 {
 		desc = fmt.Sprintf("Policy %q:", args[1])
-		policyID, err := uuid.Parse(args[1])
+		var policyID uuid.UUID
+		policyID, err = uuid.Parse(args[1])
 		if err != nil {
 			return fmt.Errorf("invalid policy ID: %w", err)
 		}
@@ -82,14 +82,14 @@ func doGetCommand(cmd *cobra.Command, args []string) error {
 		fmt.Println(desc)
 		fmt.Println(string(text))
 	} else {
-		if err := os.WriteFile(getOutputFilePath, text, 0o644); err != nil {
+		if err := os.WriteFile(getOutputFilePath, text, 0o644); err != nil { //nolint:gosec // G306: output is not sensitive
 			return err
 		}
 	}
 
 	if getRulesFilePath != "" {
 		data := []byte(policy.Rules)
-		if err := os.WriteFile(getRulesFilePath, data, 0o644); err != nil {
+		if err := os.WriteFile(getRulesFilePath, data, 0o644); err != nil { //nolint:gosec // G306: output is not sensitive
 			return err
 		}
 	}

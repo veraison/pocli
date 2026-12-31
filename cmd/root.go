@@ -39,8 +39,8 @@ type Config struct {
 
 	Auth auth.IAuthenticator
 
-	Insecure bool
-	UseTLS bool
+	Insecure  bool
+	UseTLS    bool
 	CertPaths []string
 }
 
