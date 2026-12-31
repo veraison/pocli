@@ -3,6 +3,9 @@
 
 .DEFAULT_GOAL := all
 
+GOMODS := ./...
+include mk/lint.mk
+
 all: build
 .PHONY: all
 
@@ -11,6 +14,10 @@ build: pocli
 
 pocli: *.go cmd/*.go
 	go build -o pocli
+
+test:
+	go test -race ./...
+.PHONY: test
 
 clean:
 	rm -f pocli
