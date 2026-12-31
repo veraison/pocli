@@ -22,3 +22,5 @@ go.work
 
 # build artifacts
 pocli
+
+tools-bin/

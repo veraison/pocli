@@ -61,7 +61,7 @@ func doListCommand(cmd *cobra.Command, args []string) error {
 			}
 		}
 	} else {
-		if err := os.WriteFile(listOutputFilePath, text, 0o644); err != nil {
+		if err := os.WriteFile(listOutputFilePath, text, 0o644); err != nil { //nolint:gosec // G306: output is not sensitive
 			return err
 		}
 	}
